@@ -67,7 +67,7 @@ function Diagram({ client, globals, pluginInfo }) {
   const [counts, setCounts] = useState({});
   const [hidden, setHidden] = useState(() => new Set());
   const [compact, setCompact] = useState(false);
-  const [showInternal, setShowInternal] = useState(false);
+  const [exporting, setExporting] = useState(null);
   const [showSidebar, setShowSidebar] = useState(true);
   const [query, setQuery] = useState('');
   const [hovered, setHovered] = useState(null);
@@ -153,7 +153,7 @@ function Diagram({ client, globals, pluginInfo }) {
         const match = matchesQuery(entity, q);
         return {
           ...node,
-          hidden: hidden.has(node.id) || (entity.internal && !showInternal),
+          hidden: hidden.has(node.id),
           data: {
             entity,
             count: counts[node.id],
@@ -170,7 +170,6 @@ function Diagram({ client, globals, pluginInfo }) {
   }, [
     model,
     hidden,
-    showInternal,
     counts,
     compact,
     q,
@@ -293,11 +292,11 @@ function Diagram({ client, globals, pluginInfo }) {
   const sidebarEntities = useMemo(
     () =>
       model
-        ? [...model.entities.values()]
-            .filter((e) => showInternal || !e.internal)
-            .sort((a, b) => a.label.localeCompare(b.label))
+        ? [...model.entities.values()].sort((a, b) =>
+            a.label.localeCompare(b.label),
+          )
         : [],
-    [model, showInternal],
+    [model],
   );
 
   const withErrorNotice = (fn) => async () => {
@@ -403,20 +402,13 @@ function Diagram({ client, globals, pluginInfo }) {
     [
       {
         key: 'fields',
-        label: 'Fields',
+        label: 'Show fields',
         active: !compact,
         onClick: () => setCompact((c) => !c),
       },
       {
-        key: 'internal',
-        label: 'Media & tags',
-        title: 'Show media and tags (the only system types used in relations)',
-        active: showInternal,
-        onClick: () => setShowInternal((v) => !v),
-      },
-      {
         key: 'sidebar',
-        label: 'List',
+        label: 'List types',
         active: showSidebar,
         onClick: () => setShowSidebar((v) => !v),
       },
@@ -425,20 +417,37 @@ function Diagram({ client, globals, pluginInfo }) {
       {
         key: 'export',
         render: () =>
-          actionSelect(
-            'Export',
-            'Export or print the whole diagram',
-            [
-              ['png', 'PNG image'],
-              ['svg', 'SVG image'],
-              ['print', 'Print…'],
-            ],
-            (format) =>
-              withErrorNotice(() =>
-                format === 'print'
-                  ? printDiagram(rootRef.current, getNodes())
-                  : exportImage(rootRef.current, getNodes(), format),
-              )(),
+          exporting ? (
+            <button type="button" className="fq-btn" disabled aria-busy="true">
+              <span className="fq-spinner" aria-hidden="true" />
+              {exporting === 'print' ? 'Preparing…' : 'Exporting…'}
+            </button>
+          ) : (
+            actionSelect(
+              'Export',
+              'Export or print the whole diagram',
+              [
+                ['png', 'PNG image'],
+                ['svg', 'SVG image'],
+                ['print', 'Print…'],
+              ],
+              async (format) => {
+                setExporting(format);
+                try {
+                  // let the spinner paint before the (blocking) rendering starts
+                  await new Promise((resolve) =>
+                    requestAnimationFrame(() => setTimeout(resolve, 0)),
+                  );
+                  await withErrorNotice(() =>
+                    format === 'print'
+                      ? printDiagram(rootRef.current, getNodes())
+                      : exportImage(rootRef.current, getNodes(), format),
+                  )();
+                } finally {
+                  setExporting(null);
+                }
+              },
+            )
           ),
       },
       {
@@ -466,7 +475,7 @@ function Diagram({ client, globals, pluginInfo }) {
     ],
   ];
 
-  // relations between the types shown in the diagram (hidden and system types are left out)
+  // relations between the types shown in the diagram (hidden types are left out)
   const shownTypes = new Set(
     sidebarEntities.filter((e) => !hidden.has(e.name)).map((e) => e.name),
   );
@@ -478,8 +487,12 @@ function Diagram({ client, globals, pluginInfo }) {
     ? `Error: ${error}`
     : !model
       ? 'Loading content types…'
-      : notice ||
-        `${sidebarEntities.length - hidden.size} of ${sidebarEntities.length} types · ${shownRelations} relations`;
+      : exporting
+        ? exporting === 'print'
+          ? 'Preparing the print…'
+          : `Exporting ${exporting.toUpperCase()}…`
+        : notice ||
+          `${sidebarEntities.length - hidden.size} of ${sidebarEntities.length} types · ${shownRelations} relations`;
 
   return (
     <div ref={rootRef} className={`fq-dm${darkMode ? ' fq-dm--dark' : ''}`}>

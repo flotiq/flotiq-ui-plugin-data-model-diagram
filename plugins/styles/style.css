@@ -99,6 +99,26 @@
   opacity: 0.5;
   cursor: default;
 }
+.fq-btn[aria-busy='true'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  opacity: 1;
+  cursor: progress;
+}
+.fq-spinner {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--fq-line);
+  border-top-color: var(--fq-accent);
+  border-radius: 50%;
+  animation: fq-spin 0.7s linear infinite;
+}
+@keyframes fq-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
 .fq-btn--active {
   background: var(--fq-accent-subtle);
   border-color: var(--fq-accent-subtle);
