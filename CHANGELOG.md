@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.4] - 2026-12-01
+
+### Changed
+
+- Readme: the plugin is published, so it is installed from the plugin library; the manifest URL is for a specific
+  version. Releases are published in the marketplace instead of kept as drafts. No code changes.
+
 ## [0.4.3] - 2026-11-30
 
 ### Changed

@@ -30,17 +30,15 @@ opened from the Flotiq sidebar.
 
 ## Installation
 
-1. In Flotiq, go to **Plugins** and find the **Custom plugin** field.
-2. Paste the manifest URL and add the plugin:
+1. In Flotiq, go to **Plugins**, find **Data model diagram** in the plugin library and install it.
+
+   To install a specific version instead, paste its manifest URL into the **Custom plugin** field:
 
    ```
-   https://plugins.flotiq.com/files/flotiq.data-model-diagram/0.4.3/plugin-manifest.json
+   https://plugins.flotiq.com/files/flotiq.data-model-diagram/0.4.4/plugin-manifest.json
    ```
 
-   The package is served by the Flotiq plugin marketplace (`plugins.flotiq.com`, one of the editor's allowed plugin
-   hosts). It is deployed there as a draft, so it is not listed in the plugin library.
-
-3. Click **Data model** in the sidebar, below **Plugins**. The diagram opens as a separate page
+2. Click **Data model** in the sidebar, below **Plugins**. The diagram opens as a separate page
    (`/s/<space>/plugins/flotiq.data-model-diagram/data-model`).
 
 Version 0.4.0 needs an editor with plugin sidebar pages (`flotiq.sidebar.menu-item::add`). In an older editor use
@@ -110,8 +108,7 @@ the manifest version. The production manifest's `url` is
 
 To ship a version, set **Plugin version package URL** of the plugin's object in the marketplace space to
 `https://github.com/flotiq/flotiq-ui-plugin-data-model-diagram/releases/download/<version>/<version>.tar.gz` and
-save it as a draft. Do not publish it or tick **Is system plugin**. Both would make the plugin available to every
-Flotiq account.
+publish it, so the new version shows up in the plugin library. Do not tick **Is system plugin**.
 
 `dist/` is also deployed to GitHub Pages, but the editor only loads plugins from allowed hosts, so that copy is not
 used for installation.
