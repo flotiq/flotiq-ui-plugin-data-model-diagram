@@ -228,7 +228,7 @@ function Diagram({ client, globals, pluginInfo }) {
         ),
       );
       requestAnimationFrame(() => {
-        fitView({ padding: '5%', duration: 300 });
+        void fitView({ padding: '5%', duration: 300 });
         persistLocal(hidden);
       });
     },
@@ -243,7 +243,7 @@ function Diagram({ client, globals, pluginInfo }) {
       runLayout(mode);
     } else if (!rootRef.current?.dataset.fitted) {
       rootRef.current.dataset.fitted = '1';
-      fitView({ padding: '5%' });
+      void fitView({ padding: '5%' });
     }
   }, [nodesInitialized, nodes.length, runLayout, fitView]);
 
