@@ -4,6 +4,8 @@
  * No DOM / Flotiq globals here, so it can be unit-tested with plain node.
  */
 
+import { own } from './own';
+
 export const ANY_TYPE = '__any_type__';
 
 const isInternalName = (name) => name?.startsWith('_');
@@ -22,13 +24,13 @@ function parseFields(
   prefix = '',
 ) {
   const names = [
-    ...(order || []).filter((n) => n in propertiesConfig || n in properties),
+    ...(order || []).filter((n) => Object.hasOwn(propertiesConfig, n) || Object.hasOwn(properties, n)),
     ...Object.keys(propertiesConfig).filter((n) => !(order || []).includes(n)),
   ];
   const fields = [];
   for (const name of names) {
-    const config = propertiesConfig[name] || {};
-    const schema = properties[name] || {};
+    const config = own(propertiesConfig, name) || {};
+    const schema = own(properties, name) || {};
     const inputType = config.inputType || schema.type || 'unknown';
     const path = prefix ? `${prefix}[].${name}` : name;
     const field = {

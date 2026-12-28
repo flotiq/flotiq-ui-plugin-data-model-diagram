@@ -1,3 +1,4 @@
+import { own } from '../data-model/own';
 const formatCount = (count) =>
   count === undefined ? '…' : count === null ? '–' : count.toLocaleString();
 
@@ -69,7 +70,7 @@ export default function Sidebar({
               </button>
               {!entity.stub && (
                 <span className="fq-sidebar__count">
-                  {formatCount(counts[entity.name])}
+                  {formatCount(own(counts, entity.name))}
                 </span>
               )}
             </li>
