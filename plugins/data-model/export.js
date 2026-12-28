@@ -53,7 +53,7 @@ async function renderImage(rootElement, nodes, format) {
     height,
     scale,
     scale,
-    PADDING / bounds.width,
+    PADDING * scale,
   );
   const background =
     getComputedStyle(rootElement).getPropertyValue('--fq-surface').trim() ||

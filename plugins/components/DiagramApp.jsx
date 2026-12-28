@@ -228,7 +228,7 @@ function Diagram({ client, globals, pluginInfo }) {
         ),
       );
       requestAnimationFrame(() => {
-        fitView({ padding: 0.1, duration: 300 });
+        void fitView({ padding: '5%', duration: 300 });
         persistLocal(hidden);
       });
     },
@@ -243,7 +243,7 @@ function Diagram({ client, globals, pluginInfo }) {
       runLayout(mode);
     } else if (!rootRef.current?.dataset.fitted) {
       rootRef.current.dataset.fitted = '1';
-      fitView({ padding: 0.1 });
+      void fitView({ padding: '5%' });
     }
   }, [nodesInitialized, nodes.length, runLayout, fitView]);
 
@@ -273,7 +273,7 @@ function Diagram({ client, globals, pluginInfo }) {
           nodes: [{ id: name }],
           duration: 400,
           maxZoom: 1.2,
-          padding: 0.4,
+          padding: '14%',
         }),
       );
     },
@@ -317,7 +317,7 @@ function Diagram({ client, globals, pluginInfo }) {
         position: savedPositions.current[n.id] || n.position,
       })),
     );
-    requestAnimationFrame(() => fitView({ padding: 0.1, duration: 300 }));
+    requestAnimationFrame(() => fitView({ padding: '5%', duration: 300 }));
   };
 
   const toggleFullscreen = () => {
@@ -528,7 +528,7 @@ function Diagram({ client, globals, pluginInfo }) {
             onNodeDragStop={() => persistLocal()}
             onNodeMouseEnter={(_, node) => setHovered(node.id)}
             onNodeMouseLeave={() => setHovered(null)}
-            colorMode={darkMode ? 'dark' : 'light'}
+            forceColorMode={darkMode ? 'dark' : 'light'}
             nodesConnectable={false}
             edgesFocusable={false}
             minZoom={0.05}

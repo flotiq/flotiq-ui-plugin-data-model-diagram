@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.0] - 2026-12-28
+
+### Changed
+
+- Dependabot updates: @xyflow/react 13.0.3, react 19.3.1 (and react-dom 19.3.1), elkjs 0.12.2, prettier 3.10.1,
+  eslint-config-prettier 10.1.9 #26360
+
 ## [0.4.4] - 2026-12-01
 
 ### Changed
