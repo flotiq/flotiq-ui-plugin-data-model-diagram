@@ -4,6 +4,14 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.2] - 2026-12-28
+
+### Fixed
+
+- The diagram no longer crashes (blank page, React error #185) in spaces with a content type or field named like a
+  built-in object member, such as `constructor` or `toString`. Saved positions, object counts and field lookups now
+  only read the names that are really there. #26360
+
 ## [0.5.1] - 2026-12-28
 
 ### Fixed

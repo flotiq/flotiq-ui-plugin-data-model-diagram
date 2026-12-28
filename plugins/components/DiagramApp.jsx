@@ -17,6 +17,7 @@ import { buildModel } from '../data-model/model';
 import { loadContentTypes, loadCounts } from '../data-model/api';
 import { computeLayout } from '../data-model/layout';
 import { exportImage, printDiagram } from '../data-model/export';
+import { own, ownPosition } from '../data-model/own';
 import {
   clearLocalLayout,
   readLocalLayout,
@@ -131,14 +132,14 @@ function Diagram({ client, globals, pluginInfo }) {
     if (!model) return;
     const positions = savedPositions.current;
     const entities = [...model.entities.values()];
-    const missing = entities.some((e) => !positions[e.name]);
+    const missing = entities.some((e) => !ownPosition(positions, e.name));
     pendingLayout.current =
       Object.keys(positions).length === 0 ? 'all' : missing ? 'missing' : null;
     setNodes(
       entities.map((entity) => ({
         id: entity.name,
         type: 'entity',
-        position: positions[entity.name] || { x: 0, y: 0 },
+        position: ownPosition(positions, entity.name) || { x: 0, y: 0 },
         data: { entity },
       })),
     );
@@ -156,7 +157,7 @@ function Diagram({ client, globals, pluginInfo }) {
           hidden: hidden.has(node.id),
           data: {
             entity,
-            count: counts[node.id],
+            count: own(counts, node.id),
             compact,
             highlighted: match,
             dimmed: !!q && !match,
@@ -222,7 +223,7 @@ function Diagram({ client, globals, pluginInfo }) {
       const keep = mode === 'missing' ? savedPositions.current : {};
       setNodes((prev) =>
         prev.map((n) =>
-          keep[n.id] || !positions.has(n.id)
+          ownPosition(keep, n.id) || !positions.has(n.id)
             ? n
             : { ...n, position: positions.get(n.id) },
         ),
@@ -314,7 +315,7 @@ function Diagram({ client, globals, pluginInfo }) {
     setNodes((prev) =>
       prev.map((n) => ({
         ...n,
-        position: savedPositions.current[n.id] || n.position,
+        position: ownPosition(savedPositions.current, n.id) || n.position,
       })),
     );
     requestAnimationFrame(() => fitView({ padding: '5%', duration: 300 }));
