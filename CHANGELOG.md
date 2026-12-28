@@ -4,6 +4,13 @@ All notable changes to this project are documented in this file. The format is b
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.5.1] - 2026-12-28
+
+### Fixed
+
+- The manifest URL points to this version again; 0.5.0 still pointed to the 0.4.4 files. CI now checks that the
+  manifest URL contains the manifest version. #26360
+
 ## [0.5.0] - 2026-12-28
 
 ### Changed

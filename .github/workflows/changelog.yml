@@ -27,3 +27,15 @@ jobs:
         with:
           changelog_file: CHANGELOG.md
           version_file: plugin-manifest.json
+  check-manifest-url:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The manifest URL points to the manifest version
+        run: |
+          VERSION=$(jq -r .version plugin-manifest.json)
+          URL=$(jq -r .url plugin-manifest.json)
+          case "$URL" in
+            */flotiq.data-model-diagram/$VERSION/*) echo "ok: $URL" ;;
+            *) echo "::error file=plugin-manifest.json::url $URL does not point to version $VERSION"; exit 1 ;;
+          esac
